@@ -17,4 +17,10 @@ class Category {
       );
 
   
+  Map<String, dynamic> toJson() => {
+        '_id': id,
+        'name': name,
+        'slug': slug,
+        'image': image,
+      };
 }
