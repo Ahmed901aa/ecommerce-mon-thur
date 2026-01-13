@@ -1,4 +1,4 @@
-import 'package:collection/collection.dart';
+
 
 import 'datum.dart';
 import 'metadata.dart';

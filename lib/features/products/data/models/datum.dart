@@ -1,4 +1,4 @@
-import 'package:collection/collection.dart';
+
 
 import 'brand.dart';
 import 'category.dart';
@@ -22,7 +22,7 @@ class Datum {
   final double? ratingsAverage;
   final DateTime? createdAt;
   final DateTime? updatedAt;
-  final String? id;
+
   final int? priceAfterDiscount;
   final List<dynamic>? availableColors;
 
@@ -43,7 +43,7 @@ class Datum {
     this.ratingsAverage,
     this.createdAt,
     this.updatedAt,
-    this.id,
+
     this.priceAfterDiscount,
     this.availableColors,
   });
@@ -55,7 +55,7 @@ class Datum {
             ?.map((e) => Subcategory.fromJson(e as Map<String, dynamic>))
             .toList(),
         ratingsQuantity: json['ratingsQuantity'] as int?,
-        id: json['_id'] as String?,
+        id: json['_id'] as String? ?? json['id'] as String?,
         title: json['title'] as String?,
         slug: json['slug'] as String?,
         description: json['description'] as String?,
@@ -75,7 +75,7 @@ class Datum {
         updatedAt: json['updatedAt'] == null
             ? null
             : DateTime.parse(json['updatedAt'] as String),
-        id: json['id'] as String?,
+
         priceAfterDiscount: json['priceAfterDiscount'] as int?,
         availableColors: json['availableColors'] as List<dynamic>?,
       );
@@ -97,7 +97,7 @@ class Datum {
         'ratingsAverage': ratingsAverage,
         'createdAt': createdAt?.toIso8601String(),
         'updatedAt': updatedAt?.toIso8601String(),
-        'id': id,
+
         'priceAfterDiscount': priceAfterDiscount,
         'availableColors': availableColors,
       };
